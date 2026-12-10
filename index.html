@@ -1,0 +1,2639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Sayed Haseeb &amp; Sayed Musfira • Sayed Shakeeb &amp; Habiba — Nikah Invitation</title>
+
+    <!-- Font Awesome 6 (Strictly used for all icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Fraunces (cover greeting) and Cormorant Garamond (couple names) are
+         self-hosted - see templates/_platform/vendor/fonts/fonts.css for why. -->
+    <link rel="stylesheet" href="templates/_platform/vendor/fonts/fonts.css" />
+
+    <!-- The invocation's Devanagari face - the same Tiro Devanagari Sanskrit
+         papercut and rose-invitation use, since Fraunces carries no Devanagari. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap"
+    />
+
+    <!-- crossorigin because the symbol is painted as a CSS mask, and masks are
+         fetched in CORS mode - without it the preload would not be reused. -->
+    <!-- Hidden behind the gate on load, but the first thing the guest sees
+         once the doors open - fetched up front so it is never late. Only the
+         one for this viewport: the video's poster on a phone, the mandap
+         picture from 700px up, which is where the hero switches between them. -->
+    <link
+      rel="preload"
+      as="image"
+      href="templates/royale/media/garden_palace_poster.webp"
+      media="(max-width: 699px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="templates/royale/media/mandap_dusk.webp"
+      media="(min-width: 700px)"
+    />
+
+    <!-- The shared platform chrome's own styling: the toolbar, the RSVP block
+         and the music control. Before styles.css, so this template can
+         override any of it. -->
+    <link rel="stylesheet" href="templates/_platform/toolbar.css" />
+    <link rel="stylesheet" href="templates/_platform/rsvp.css" />
+    <link rel="stylesheet" href="templates/_platform/music.css" />
+    <link rel="stylesheet" href="templates/_platform/scroll-cue.css" />
+
+    <link rel="stylesheet" href="templates/royale/styles.css" />
+    <!-- Urdu / Arabic Islamic Calligraphy Fonts for Bismillah -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Gulzar&family=Noto+Naskh+Arabic:wght@400..700&family=Scheherazade+New:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ==========================================================================
+   BISMILLAH CALLIGRAPHY & ISLAMIC ROYAL WEDDING STYLING
+   ========================================================================== */
+      .bismillah-arabic {
+        font-family:
+          "Amiri", "Gulzar", "Scheherazade New", "Noto Naskh Arabic", serif !important;
+        font-weight: 700;
+        text-align: center;
+        direction: rtl;
+        line-height: 1.4;
+        letter-spacing: 0.5px;
+        margin: 0 auto;
+      }
+
+      .bismillah-card {
+        font-size: clamp(1.2rem, 4.4vw, 1.7rem) !important;
+        color: #630b1e !important;
+        margin: 0 auto 6px auto !important;
+        padding-bottom: 3px !important;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.4) !important;
+        text-shadow: 0 1px 2px rgba(212, 175, 55, 0.35);
+        max-width: 90% !important;
+      }
+
+      .bismillah-hero {
+        position: absolute;
+        top: 4.5%;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        font-size: clamp(1.4rem, 5vw, 2.3rem) !important;
+        color: #dfba53 !important;
+        text-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.85),
+          0 0 16px rgba(212, 175, 55, 0.65) !important;
+        margin: 0 auto !important;
+        pointer-events: none;
+      }
+
+      @media (min-width: 700px) {
+        .bismillah-hero {
+          top: 2% !important;
+        }
+      }
+
+      .bismillah-scrolls {
+        font-size: clamp(1.35rem, 5.2vw, 2.1rem) !important;
+        color: #5c0d1d !important;
+        text-shadow: 0 1px 2px rgba(212, 175, 55, 0.3);
+        margin: 0.8rem auto 1.2rem auto !important;
+        max-width: 90% !important;
+      }
+
+      .bismillah-ceremonies {
+        font-size: clamp(1.35rem, 5.2vw, 2.1rem) !important;
+        color: #5c0d1d !important;
+        text-shadow: 0 1px 2px rgba(212, 175, 55, 0.3);
+        margin: 1rem auto 1.5rem auto !important;
+        max-width: 90% !important;
+      }
+
+      /* Completely remove and hide all Elephant images and elements */
+      .royale-gate__decor--elephant-left,
+      .royale-gate__decor--elephant-right,
+      .royale-date__elephant,
+      .royale-date__elephant--left,
+      .royale-date__elephant--right,
+      .royale-gate__elephant {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        pointer-events: none !important;
+      }
+
+      /* ==========================================================================
+   CENTRING & SMOOTH ANIMATION PRESERVATION (Mobile & Desktop)
+   ========================================================================== */
+      html,
+      body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Center gate and front card seamlessly */
+      .royale-gate {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .royale-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+      }
+
+      /* ==========================================================================
+         DOUBLE COUPLE HERO LAYOUT (Sayed Haseeb & Sayed Musfira | Sayed Shakeeb & Habiba)
+         ========================================================================== */
+      .royale-couple--double {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        padding-inline: 14px !important;
+      }
+
+      .royale-couple__grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: clamp(8px, 2.5vw, 32px);
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+      }
+
+      .royale-couple__pair {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2px;
+      }
+
+      .royale-couple--double .royale-couple__name {
+        font-size: clamp(1.32rem, 4.4vw, 2.55rem) !important;
+        line-height: 1.08 !important;
+        opacity: 0;
+      }
+
+      .royale-couple--double .royale-couple__amp {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: clamp(0.9rem, 2.4vw, 1.35rem) !important;
+        margin-block: 1px !important;
+        color: #7c1028 !important;
+        opacity: 0;
+      }
+
+      .royale-couple--double .royale-couple__amp::before,
+      .royale-couple--double .royale-couple__amp::after {
+        content: "";
+        width: clamp(16px, 3vw, 36px);
+        height: 1px;
+        background: rgba(99, 11, 30, 0.55);
+      }
+
+      .royale-couple__divider {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        opacity: 0;
+      }
+
+      .royale-couple__divider::before,
+      .royale-couple__divider::after {
+        content: "";
+        width: 1px;
+        height: clamp(22px, 4vw, 44px);
+        background: linear-gradient(180deg, transparent, rgba(99, 11, 30, 0.5), transparent);
+      }
+
+      .royale-couple__heart {
+        color: #7c1028;
+        font-size: clamp(0.85rem, 2vw, 1.15rem);
+        text-shadow: 0 0 8px rgba(253, 242, 225, 0.8);
+      }
+
+      .royale-couple__meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: rgba(253, 242, 225, 0.72);
+        border: 1px solid rgba(154, 116, 26, 0.45);
+        color: #4f0918;
+        font-family: "Fraunces", "Cormorant Garamond", serif;
+        font-size: clamp(0.76rem, 2.1vw, 0.96rem);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        opacity: 0;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+
+      .is-open .royale-couple--double .royale-couple__name,
+      .is-open .royale-couple--double .royale-couple__amp,
+      .is-open .royale-couple__divider,
+      .is-open .royale-couple__meta {
+        will-change: transform, opacity;
+        -webkit-backface-visibility: hidden;
+        animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) var(--names-delay) forwards;
+      }
+
+      .is-open .royale-couple__meta {
+        animation-delay: calc(var(--names-delay) + var(--names-stagger));
+      }
+
+      @media (min-width: 700px) {
+        .royale-couple--double {
+          top: 11% !important;
+          transform: none !important;
+        }
+      }
+
+      @media (orientation: landscape) and (min-width: 700px) {
+        .royale-couple--double {
+          top: 22% !important;
+          transform: translateY(-50%) !important;
+        }
+      }
+
+      /* Hero couple name spacing below Bismillah in sky */
+      @media (max-width: 699px) {
+        .royale-couple {
+          top: 14.5% !important;
+          transform: none !important;
+        }
+
+        /* Mobile Animation Performance & Smoothness */
+        @keyframes ry-name-in {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+            filter: blur(1.5px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+            filter: none;
+          }
+        }
+
+        .royale-scroll__window,
+        .royale-scroll__roller,
+        .royale-scroll__sheet,
+        .royale-date__stage,
+        .ryc-card {
+          -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+        }
+      }
+
+      /* Center single Nikah ceremony card on all screen sizes */
+      @media (min-width: 900px) {
+        .ryc-grid:has(> .ryc-card:only-child),
+        .ryc-grid--single {
+          grid-template-columns: 1fr !important;
+          max-width: 400px !important;
+          margin-inline: auto !important;
+          justify-items: center !important;
+        }
+        .ryc-grid:has(> .ryc-card:only-child) .ryc-card,
+        .ryc-grid--single .ryc-card {
+          width: 100% !important;
+          max-width: 360px !important;
+          margin: 0 !important;
+        }
+      }
+
+      /* ==========================================================================
+         EXCLUSIVE FOOTER: UMAIR FAROOQUI PROFILE + HIRE ME WHATSAPP
+         ========================================================================== */
+      .royal-umair-footer,
+      .royal-umair-footer * {
+        box-sizing: border-box !important;
+      }
+
+      .royal-umair-footer {
+        position: relative;
+        z-index: 5;
+        background: linear-gradient(
+          180deg,
+          rgba(46, 2, 16, 0.92) 0%,
+          #29000d 40%,
+          #1c0008 100%
+        );
+        padding: 36px 16px 34px 16px;
+        border-top: 1.5px solid rgba(223, 186, 83, 0.4);
+        margin-top: 40px;
+      }
+
+      .royal-umair-footer__content {
+        max-width: 520px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .royal-umair-footer__ornament {
+        display: inline-block;
+        color: #dfba53;
+        font-size: 1.05rem;
+        margin-bottom: 16px;
+        letter-spacing: 5px;
+      }
+
+      .royal-umair-card {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        max-width: 100%;
+        padding: 6px 8px;
+      }
+
+      /* Left Circle: Crisp Photo of Umair */
+      .royal-umair-card__avatar {
+        position: relative;
+        flex: 0 0 auto;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        border: 2.5px solid #dfba53;
+        background: #36030f;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(223, 186, 83, 0.25);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .royal-umair-card__avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 12%;
+        display: block;
+        position: relative;
+        z-index: 2;
+      }
+
+      .royal-umair-card__placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: #dfba53;
+        font-family: "Sora", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        z-index: 1;
+      }
+
+      .royal-umair-card__placeholder small {
+        font-size: 0.56rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+
+      /* Right Side: Rounded Rectangle Name + Hire Me button on next line */
+      .royal-umair-card__info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .royal-umair-card__namebox {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 20px;
+        border-radius: 14px;
+        border: 2px solid #dfba53;
+        background: linear-gradient(135deg, #5c0a1e 0%, #380310 100%);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        max-width: 100%;
+      }
+
+      .royal-umair-card__name {
+        display: block;
+        font-family: "Fraunces", "Cormorant Garamond", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #f7eed8;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+
+      .royal-umair-card__hire {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 15px;
+        border-radius: 999px;
+        border: 1.5px solid #dfba53;
+        background: linear-gradient(135deg, #25d366 0%, #159947 100%);
+        color: #ffffff !important;
+        font-family: "Sora", sans-serif;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: none !important;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .royal-umair-card__hire:hover,
+      .royal-umair-card__hire:focus {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(37, 211, 102, 0.52);
+      }
+
+      .royal-umair-footer__sub {
+        margin: 18px 0 0 0;
+        font-family: "Sora", sans-serif;
+        font-size: 0.72rem;
+        color: rgba(247, 238, 216, 0.62);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      @media (max-width: 420px) {
+        .royal-umair-card {
+          gap: 13px;
+          padding: 4px;
+        }
+        .royal-umair-card__avatar {
+          width: 80px;
+          height: 80px;
+        }
+        .royal-umair-card__namebox {
+          padding: 9px 15px;
+          border-radius: 12px;
+        }
+        .royal-umair-card__name {
+          font-size: 1.05rem;
+        }
+      }
+
+      /* Hide any remaining Balcony branding globally */
+      .brsvp__brand-logo,
+      .brsvp__brand-url[href*="itsbalcony.com"],
+      .ry-toolbar,
+      [class*="balcony-toolbar"],
+      [class*="watermark"] {
+        display: none !important;
+      }
+
+      /* =====================================================================
+         ROYAL WEDDING FEATURES (Font Awesome Icons, Countdown, RSVP, Map, Share)
+         ===================================================================== */
+      
+      /* --- 1. Ceremony Dress Code & Google Maps Action Button --- */
+      .ryc-card__attire {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 8px auto 14px auto;
+        padding: 5px 14px;
+        background: rgba(223, 186, 83, 0.12);
+        border: 1px solid rgba(223, 186, 83, 0.45);
+        border-radius: 999px;
+        color: #580b1c;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-align: center;
+      }
+      .ryc-card__attire i {
+        color: #b8860b;
+        font-size: 0.95rem;
+      }
+
+      .ryc-card__actions {
+        margin-top: 14px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .ryc-card__btn--map {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 18px;
+        min-height: 40px;
+        background: linear-gradient(135deg, #630b1e 0%, #460512 100%);
+        border: 1px solid #dfba53;
+        border-radius: 999px;
+        color: #faf6ee !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none !important;
+        box-shadow: 0 3px 10px rgba(99, 11, 30, 0.25);
+        transition: all 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ryc-card__btn--map i {
+        color: #dfba53;
+        font-size: 0.95rem;
+        transition: transform 0.2s ease;
+      }
+      .ryc-card__btn--map:hover,
+      .ryc-card__btn--map:focus-visible {
+        background: linear-gradient(135deg, #7c1028 0%, #580b1c 100%);
+        box-shadow: 0 5px 15px rgba(223, 186, 83, 0.35);
+        transform: translateY(-2px);
+      }
+      .ryc-card__btn--map:hover i {
+        transform: scale(1.15);
+      }
+
+      /* --- 2. Royal Live Countdown Timer & Calendar Actions --- */
+      .royal-countdown-wrapper {
+        position: relative;
+        width: min(92%, 620px);
+        margin: 28px auto 10px auto;
+        padding: 22px 18px 24px 18px;
+        background: rgba(255, 255, 255, 0.82);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border: 1.5px solid rgba(223, 186, 83, 0.65);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(99, 11, 30, 0.08), inset 0 0 16px rgba(223, 186, 83, 0.08);
+        text-align: center;
+        z-index: 5;
+      }
+      .royal-countdown__ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        color: #dfba53;
+        font-size: 0.9rem;
+      }
+      .royal-cd-line {
+        display: inline-block;
+        width: 40px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #dfba53, transparent);
+      }
+      .royal-cd-icon {
+        font-size: 1.15rem;
+        color: #630b1e;
+        animation: rcHourglass 3s ease-in-out infinite;
+      }
+      @keyframes rcHourglass {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(180deg); }
+      }
+      .royal-countdown__title {
+        margin: 0 0 18px 0;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #630b1e;
+      }
+      .royal-countdown__grid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .royal-cd-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 62px;
+        padding: 10px 6px;
+        background: linear-gradient(180deg, #faf6ee 0%, #f2e7d3 100%);
+        border: 1px solid rgba(223, 186, 83, 0.7);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(99, 11, 30, 0.06);
+      }
+      .royal-cd-num {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.95rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #630b1e;
+      }
+      .royal-cd-lbl {
+        margin-top: 5px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8c6f2d;
+      }
+      .royal-cd-sep {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #dfba53;
+        margin-top: -12px;
+      }
+      .royal-countdown__status {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #630b1e;
+        padding: 12px 16px;
+        margin-bottom: 16px;
+      }
+      .royal-countdown__actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .royal-cd-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        min-height: 42px;
+        border-radius: 999px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-decoration: none !important;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .royal-cd-btn--google {
+        background: linear-gradient(135deg, #630b1e 0%, #460512 100%);
+        border: 1px solid #dfba53;
+        color: #faf6ee !important;
+        box-shadow: 0 4px 14px rgba(99, 11, 30, 0.22);
+      }
+      .royal-cd-btn--google i {
+        color: #dfba53;
+        font-size: 0.95rem;
+      }
+      .royal-cd-btn--google:hover {
+        background: linear-gradient(135deg, #7c1028 0%, #580b1c 100%);
+        box-shadow: 0 6px 18px rgba(223, 186, 83, 0.35);
+        transform: translateY(-2px);
+      }
+      .royal-cd-btn--apple {
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(223, 186, 83, 0.65);
+        color: #630b1e;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+      .royal-cd-btn--apple i {
+        color: #630b1e;
+        font-size: 0.95rem;
+      }
+      .royal-cd-btn--apple:hover {
+        background: #fdfbf7;
+        border-color: #dfba53;
+        box-shadow: 0 6px 16px rgba(223, 186, 83, 0.25);
+        transform: translateY(-2px);
+      }
+
+      /* --- 3. Royal WhatsApp RSVP & Mubarak Wishes Card --- */
+      .royal-wa-section {
+        position: relative;
+        padding: 50px 20px 40px 20px;
+        background: #faf6ee;
+        text-align: center;
+        z-index: 5;
+      }
+      .royal-wa-card {
+        max-width: 660px;
+        margin: 0 auto;
+        padding: 34px 24px;
+        background: linear-gradient(145deg, #630b1e 0%, #3e0510 100%);
+        border: 2px solid #dfba53;
+        border-radius: 24px;
+        box-shadow: 0 16px 40px rgba(62, 5, 16, 0.35), inset 0 0 25px rgba(223, 186, 83, 0.15);
+        color: #faf6ee;
+        position: relative;
+      }
+      .royal-wa-card__crest {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 16px auto;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid #dfba53;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .royal-wa-crest-icon {
+        font-size: 1.85rem;
+        color: #25D366;
+      }
+      .royal-wa-card__title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #dfba53;
+        margin: 0 0 12px 0;
+      }
+      .royal-wa-card__subtitle {
+        font-family: "Sora", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: rgba(250, 246, 238, 0.88);
+        margin: 0 auto 26px auto;
+        max-width: 520px;
+      }
+      .royal-wa-card__actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .royal-wa-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 24px;
+        min-height: 46px;
+        border-radius: 999px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-decoration: none !important;
+        transition: all 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .royal-wa-btn--rsvp {
+        background: #25D366;
+        border: 1px solid #20b858;
+        color: #ffffff !important;
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+      }
+      .royal-wa-btn--rsvp i {
+        font-size: 1.25rem;
+      }
+      .royal-wa-btn--rsvp:hover {
+        background: #20ba59;
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        transform: translateY(-2px);
+      }
+      .royal-wa-btn--dua {
+        background: rgba(223, 186, 83, 0.15);
+        border: 1.5px solid #dfba53;
+        color: #dfba53 !important;
+      }
+      .royal-wa-btn--dua i {
+        font-size: 1.15rem;
+        color: #dfba53;
+      }
+      .royal-wa-btn--dua:hover {
+        background: #dfba53;
+        color: #3e0510 !important;
+        box-shadow: 0 6px 20px rgba(223, 186, 83, 0.4);
+        transform: translateY(-2px);
+      }
+      .royal-wa-btn--dua:hover i {
+        color: #3e0510 !important;
+      }
+
+      /* --- 4. Floating WhatsApp Share Button --- */
+      .royal-floating-bar {
+        position: fixed;
+        bottom: 24px;
+        right: 20px;
+        z-index: 85;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        pointer-events: none;
+      }
+      .royal-float-btn {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1.5px solid #dfba53;
+        background: linear-gradient(135deg, #25D366 0%, #1ea952 100%);
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.88rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 0 12px rgba(37, 211, 102, 0.35);
+        transition: all 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .royal-float-btn i {
+        font-size: 1.3rem;
+      }
+      .royal-float-btn:hover {
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3), 0 0 16px rgba(223, 186, 83, 0.5);
+      }
+      .royal-float-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* Safe area insets for notched mobile phones */
+      @supports (padding-bottom: env(safe-area-inset-bottom)) {
+        .royal-floating-bar {
+          bottom: calc(20px + env(safe-area-inset-bottom));
+          right: calc(16px + env(safe-area-inset-right));
+        }
+      }
+
+      @media (max-width: 480px) {
+        .royal-countdown-wrapper {
+          width: 95%;
+          padding: 18px 12px;
+          margin-top: 20px;
+        }
+        .royal-countdown__title {
+          font-size: 1.3rem;
+        }
+        .royal-cd-box {
+          min-width: 52px;
+          padding: 8px 4px;
+        }
+        .royal-cd-num {
+          font-size: 1.55rem;
+        }
+        .royal-cd-lbl {
+          font-size: 0.62rem;
+        }
+        .royal-cd-sep {
+          font-size: 1.3rem;
+        }
+        .royal-wa-card {
+          padding: 24px 16px;
+        }
+        .royal-wa-card__title {
+          font-size: 1.6rem;
+        }
+        .royal-wa-btn {
+          width: 100%;
+        }
+        .royal-float-btn span {
+          display: inline;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- FIRST in the document on purpose, the way papercut's cover is. For a
+         guest this changes nothing: the gate is position:fixed at z-index 10 -
+         the only z-index above 8 in this template - so it covers the page from
+         wherever it sits in the DOM. In EDIT mode it matters: editor.css drops
+         it into normal flow there, and then DOM order IS the host's scroll
+         order. At the end of the file it put the opening invocation, the guest
+         greeting and the invitation line BELOW every scene, which is the exact
+         reverse of the order a guest meets them in. -->
+    <!-- The gate: a fixed cover over the hero until it is tapped. Opening it
+         (app.js) slides the card - a band wrapped across the closed doors -
+         off the screen, then swings the two maroon doors open like the covers
+         of a book, sprigs and elephants painted on them, and finally opens
+         the two rectangular star-patterned flaps behind them. In portrait the
+         doors stand side by side and the card leaves upward; in landscape the
+         doors are stacked and the card leaves to the right. -->
+    <div
+      class="royale-gate"
+      id="ryGate"
+      role="button"
+      tabindex="0"
+      aria-label="Open the invitation"
+    >
+      <!-- "start" and "end" rather than top/bottom and left/right: the gate
+             turns on its side in landscape (see styles.css), so the first
+             flap is the top one in portrait and the left one in landscape,
+             and the first door the left one or the top one. -->
+      <div
+        class="royale-gate__flap royale-gate__flap--start"
+        aria-hidden="true"
+      >
+        <span class="royale-gate__flap-pattern"></span>
+      </div>
+      <div class="royale-gate__flap royale-gate__flap--end" aria-hidden="true">
+        <span class="royale-gate__flap-pattern"></span>
+      </div>
+
+      <div
+        class="royale-gate__door royale-gate__door--start"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="royale-gate__door royale-gate__door--end"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Corner artwork, a layer per piece rather than children of the
+             doors: which door a piece is painted on changes with the
+             orientation (in landscape the top door carries both sprigs), so
+             each layer takes the size and the hinge of whichever door it is on
+             and turns with it. -->
+      <div
+        class="royale-gate__decor royale-gate__decor--sprig-left"
+        aria-hidden="true"
+      >
+        <img
+          class="royale-gate__floral"
+          src="templates/royale/media/floral1.png"
+          alt=""
+          draggable="false"
+        />
+      </div>
+      <div
+        class="royale-gate__decor royale-gate__decor--sprig-right"
+        aria-hidden="true"
+      >
+        <img
+          class="royale-gate__floral"
+          src="templates/royale/media/floral1.png"
+          alt=""
+          draggable="false"
+        />
+      </div>
+      <!-- The card: media/Wrapper_P.svg - a cream band edged top and bottom
+             in crimson - wrapped right across both doors, in front of them and
+             their artwork, so it slides up over the sprigs as it leaves. In
+             landscape it is Wrapper_D.svg, standing up the middle, and leaves
+             to the right. -->
+      <div class="royale-card">
+        <!-- The doors' motif lattice, faint on the card's cream. -->
+        <span class="royale-card__motif" aria-hidden="true"></span>
+        <div class="bismillah-arabic bismillah-card" dir="rtl" lang="ar">
+          بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        </div>
+        <!-- Painted as a mask so the artwork takes --royale-ink, the
+                 same way papercut paints its opening symbol. -->
+        <p class="royale-card__guest" id="ryGuestGreeting" hidden></p>
+        <p class="royale-card__note" id="ryIntroNote">
+          In the name of Allah, the Most Gracious, the Most Merciful. We cordially invite you to celebrate the joyous union and Nikah of&hellip;
+        </p>
+
+        <!-- The cover's one instruction. A span, and aria-hidden, because
+                 the GATE is the button: #ryGate carries role="button" and the
+                 aria-label "Open the invitation", and a real <button> nested
+                 inside a role="button" is invalid and would add a second tab
+                 stop doing the same job. This is the visual half of an
+                 affordance that was already there.
+                 The frame is tap_to_open.svg inline rather than an <img>, so
+                 its fill and gold edge take the theme's colours from
+                 styles.css (--royale-cue-*, see .ry-plaque) instead of the file's own. -->
+        <span class="royale-card__cue ry-plaque" aria-hidden="true">
+          <svg
+            class="ry-plaque__frame"
+            viewBox="0 0 300 78"
+            fill="none"
+            focusable="false"
+          >
+            <g filter="url(#ryCueInset)">
+              <path
+                class="ry-plaque__fill"
+                d="M8 34C6.5 36.5 6 38.5 4 39C6 39.5 6.5 41.5 8 44C9.5 46.5 10 49 12.5 49C12.6667 53.3333 15.8 62 27 62C26.8333 66 28.6 74 37 74H263C271.4 74 273.167 66 273 62C284.2 62 287.333 53.3333 287.5 49C290 49 290.5 46.5 292 44C293.5 41.5 294 39.5 296 39C294 38.5 293.5 36.5 292 34C290.5 31.5 290 29 287.5 29C287.333 24.6667 284.2 16 273 16C273.167 12 271.4 4 263 4H37C28.6 4 26.8333 12 27 16C15.8 16 12.6667 24.6667 12.5 29C10 29 9.5 31.5 8 34Z"
+              />
+              <path
+                d="M263 2C267.981 2 271.145 4.44 272.937 7.4854C274.202 9.6369 274.772 12.0548 274.947 14.085C280.075 14.5379 283.629 16.7741 285.938 19.6123C287.975 22.1148 288.979 24.9996 289.342 27.3438C289.618 27.4542 289.883 27.588 290.135 27.751C290.87 28.2274 291.393 28.8593 291.789 29.4531C292.178 30.0368 292.511 30.6895 292.8 31.2598C293.105 31.8629 293.384 32.4193 293.715 32.9707C294.122 33.6496 294.46 34.2913 294.745 34.8311C295.042 35.3931 295.268 35.8159 295.495 36.1689C295.917 36.8249 296.177 36.9825 296.485 37.0596C297.376 37.2822 298 38.0823 298 39C298 39.9177 297.376 40.7178 296.485 40.9404C296.177 41.0175 295.917 41.1751 295.495 41.8311C295.268 42.1841 295.042 42.6069 294.745 43.1689C294.46 43.7087 294.122 44.3504 293.715 45.0293C293.384 45.5807 293.105 46.1371 292.8 46.7402C292.511 47.3105 292.178 47.9632 291.789 48.5469C291.393 49.1407 290.87 49.7726 290.135 50.249C289.883 50.4119 289.618 50.5449 289.342 50.6553C288.979 52.9996 287.975 55.8849 285.938 58.3877C283.629 61.2258 280.075 63.4611 274.947 63.9141C274.772 65.9444 274.203 68.3627 272.937 70.5146C271.145 73.56 267.981 76 263 76H37C32.0188 76 28.8553 73.56 27.0635 70.5146C25.7974 68.3627 25.2269 65.9445 25.0518 63.9141C19.925 63.4609 16.3713 61.2257 14.0615 58.3877C12.0246 55.8848 11.0201 52.9997 10.6572 50.6553C10.3815 50.5449 10.1163 50.4118 9.8652 50.249C9.1302 49.7726 8.6068 49.1407 8.2109 48.5469C7.8218 47.9632 7.4891 47.3105 7.2002 46.7402C6.8946 46.1371 6.616 45.5807 6.2852 45.0293C5.8778 44.3504 5.5402 43.7087 5.2549 43.1689C4.9578 42.6069 4.7319 42.1841 4.5049 41.8311C4.0831 41.1751 3.8229 41.0175 3.5146 40.9404C2.6244 40.7178 2 39.9177 2 39C2 38.0823 2.6244 37.2822 3.5146 37.0596C3.8229 36.9825 4.0831 36.8249 4.5049 36.1689C4.7319 35.8159 4.9578 35.3931 5.2549 34.8311C5.5402 34.2913 5.8778 33.6496 6.2852 32.9707C6.616 32.4193 6.8946 31.8629 7.2002 31.2598C7.4891 30.6895 7.8218 30.0368 8.2109 29.4531C8.6068 28.8593 9.1302 28.2274 9.8652 27.751C10.1164 27.5882 10.3814 27.4541 10.6572 27.3438C11.0202 24.9995 12.0248 22.1148 14.0615 19.6123C16.3713 16.7743 19.9249 14.5381 25.0518 14.085C25.227 12.0548 25.7976 9.6369 27.0635 7.4854C28.8553 4.44 32.0188 2 37 2H263Z"
+                stroke="url(#ryCueEdge)"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+            </g>
+            <defs>
+              <filter
+                id="ryCueInset"
+                x="0"
+                y="0"
+                width="300"
+                height="86"
+                filterUnits="userSpaceOnUse"
+                color-interpolation-filters="sRGB"
+              >
+                <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feColorMatrix
+                  in="SourceAlpha"
+                  type="matrix"
+                  values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                  result="hardAlpha"
+                />
+                <feOffset dy="8" />
+                <feGaussianBlur stdDeviation="6" />
+                <feComposite
+                  in2="hardAlpha"
+                  operator="arithmetic"
+                  k2="-1"
+                  k3="1"
+                />
+                <feColorMatrix
+                  type="matrix"
+                  values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"
+                />
+                <feBlend
+                  mode="normal"
+                  in2="shape"
+                  result="effect1_innerShadow"
+                />
+              </filter>
+              <linearGradient
+                id="ryCueEdge"
+                x1="315"
+                y1="39"
+                x2="-9"
+                y2="38.9999"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop class="ry-plaque__edge" />
+                <stop class="ry-plaque__shine" offset="0.183134" />
+                <stop class="ry-plaque__edge" offset="0.525864" />
+                <stop class="ry-plaque__shine" offset="0.790922" />
+                <stop class="ry-plaque__edge" offset="1" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="ry-plaque__label">Tap to open</span>
+        </span>
+      </div>
+    </div>
+    <!-- The beach scene. In normal flow, so it is what the page scrolls through
+         once the gate is gone. -->
+    <section class="royale-hero" aria-label="The couple">
+      <div class="royale-hero__frame">
+        <div class="bismillah-arabic bismillah-hero" dir="rtl" lang="ar">
+          بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        </div>
+        <!-- On a phone: the palace garden at dusk, moving. Muted and playsinline
+                 so browsers allow it to play without a tap; no autoplay, because
+                 app.js starts it from its first frame as the gate opens rather than
+                 letting it loop unseen behind the cover. The source and poster sit
+                 in data attributes and app.js only sets them below 700px, so a
+                 wider screen never fetches the video. The poster is its first
+                 frame, so nothing jumps when playback begins - and it is what stays
+                 up with reduced motion, or wherever a browser declines to play. -->
+        <video
+          class="royale-hero__image royale-hero__video"
+          id="ryHeroVideo"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          data-src="templates/royale/media/garden_palace.mp4"
+          data-poster="templates/royale/media/garden_palace_poster.webp"
+          data-from="(max-width: 699px)"
+          disablepictureinpicture
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+
+        <!-- From 700px up: the mandap in the palace garden at dusk, a still.
+                 The source for a phone is the video's (already preloaded) poster,
+                 so the phone never fetches the wide picture it does not show. -->
+        <picture class="royale-hero__still">
+          <source
+            media="(max-width: 699px)"
+            srcset="media/garden_palace_poster.webp"
+          />
+          <img
+            class="royale-hero__image"
+            src="templates/royale/media/mandap_dusk.webp"
+            width="2322"
+            height="1224"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
+        </picture>
+
+        <!-- tabindex=-1 so app.js can hand focus here after the gate opens,
+                 rather than leaving a keyboard user on a removed element. -->
+        <h1 class="royale-couple royale-couple--double" id="ryCouple" tabindex="-1">
+          <div class="royale-couple__grid">
+            <div class="royale-couple__pair">
+              <span class="royale-couple__name" id="ryCouple1Groom">Sayed Haseeb</span>
+              <span class="royale-couple__amp">and</span>
+              <span class="royale-couple__name" id="ryCouple1Bride">Sayed Musfira</span>
+            </div>
+            <div class="royale-couple__divider" aria-hidden="true">
+              <span class="royale-couple__heart"><i class="fa-solid fa-heart"></i></span>
+            </div>
+            <div class="royale-couple__pair">
+              <span class="royale-couple__name" id="ryCouple2Groom">Sayed Shakeeb</span>
+              <span class="royale-couple__amp">and</span>
+              <span class="royale-couple__name" id="ryCouple2Bride">Habiba</span>
+            </div>
+          </div>
+          <div class="royale-couple__meta">
+            <span>Nikah</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>10 January 2027</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>Marul</span>
+          </div>
+        </h1>
+      </div>
+
+      <!-- The torn band on the hero's bottom edge, where the picture gives
+             way to the page. -->
+      <img
+        class="ry-tear ry-tear--bottom"
+        src="templates/royale/media/section_divider.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <!-- "Scroll down" at the hero's foot, once the cover has gone - see
+             _platform/scroll-cue.js. -->
+      <div
+        class="scroll-cue"
+        aria-hidden="true"
+        data-after-cover
+        data-delay="0"
+      >
+        <span class="scroll-cue__text">Scroll down</span>
+        <svg class="scroll-cue__arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 9l7 7 7-7" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- The families, each on a scroll that unrolls as it comes into view
+         (app.js / styles.css "scroll cards"). Same content, ids pattern and
+         order as papercut's family cards. -->
+    <section class="royale-scrolls royale-families" aria-label="The families">
+      <div class="bismillah-arabic bismillah-scrolls" dir="rtl" lang="ar">
+        بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+      </div>
+      <article class="royale-scroll" id="ryGroomCard" data-card="groomFamily">
+        <!-- Behind the sheet and centred on the card: what shows while the
+                 scroll is still closed, and covered as it unrolls over it. -->
+        <img
+          class="royale-scroll__bloom"
+          src="templates/royale/media/floral2.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- The window the sheet is revealed through as it unrolls (see
+                 "scroll cards" in styles.css). -->
+        <div class="royale-scroll__window">
+          <div class="royale-scroll__sheet">
+            <h2 class="royale-scroll__name" id="ryGroomCardName">
+              Sayed Haseeb &amp; Sayed Musfira
+            </h2>
+
+            <p class="royale-scroll__note">
+              Together with their beloved families, we warmly invite you to grace the blessed occasion of their Nikah and bless the couple with your heartfelt duas.
+            </p>
+
+            <img
+              class="royale-scroll__divider"
+              src="templates/royale/media/divider.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div
+          class="royale-scroll__rod royale-scroll__rod--top"
+          aria-hidden="true"
+        >
+          <img
+            class="royale-scroll__knob royale-scroll__knob--left"
+            src="templates/royale/media/knob-left%201.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__roll"
+            src="templates/royale/media/roll-top1.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__knob royale-scroll__knob--right"
+            src="templates/royale/media/knob%203.svg"
+            alt=""
+            draggable="false"
+          />
+        </div>
+        <div class="royale-scroll__roller" aria-hidden="true">
+          <div class="royale-scroll__rod royale-scroll__rod--bottom">
+            <img
+              class="royale-scroll__knob royale-scroll__knob--left"
+              src="templates/royale/media/knob-left%201.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__roll"
+              src="templates/royale/media/roll-top1.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__knob royale-scroll__knob--right"
+              src="templates/royale/media/knob%203.svg"
+              alt=""
+              draggable="false"
+            />
+          </div>
+        </div>
+      </article>
+
+      <article class="royale-scroll" id="ryBrideCard" data-card="brideFamily">
+        <!-- Behind the sheet and centred on the card: what shows while the
+                 scroll is still closed, and covered as it unrolls over it. -->
+        <img
+          class="royale-scroll__bloom"
+          src="templates/royale/media/floral2.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- The window the sheet is revealed through as it unrolls (see
+                 "scroll cards" in styles.css). -->
+        <div class="royale-scroll__window">
+          <div class="royale-scroll__sheet">
+            <h2 class="royale-scroll__name" id="ryBrideCardName">
+              Sayed Shakeeb &amp; Habiba
+            </h2>
+
+            <p class="royale-scroll__note">
+              With the blessings of both families, we humbly request the honour of your presence and duas as they begin their lifelong journey together.
+            </p>
+
+            <img
+              class="royale-scroll__divider"
+              src="templates/royale/media/divider.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div
+          class="royale-scroll__rod royale-scroll__rod--top"
+          aria-hidden="true"
+        >
+          <img
+            class="royale-scroll__knob royale-scroll__knob--left"
+            src="templates/royale/media/knob-left%201.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__roll"
+            src="templates/royale/media/roll-top1.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__knob royale-scroll__knob--right"
+            src="templates/royale/media/knob%203.svg"
+            alt=""
+            draggable="false"
+          />
+        </div>
+        <div class="royale-scroll__roller" aria-hidden="true">
+          <div class="royale-scroll__rod royale-scroll__rod--bottom">
+            <img
+              class="royale-scroll__knob royale-scroll__knob--left"
+              src="templates/royale/media/knob-left%201.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__roll"
+              src="templates/royale/media/roll-top1.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__knob royale-scroll__knob--right"
+              src="templates/royale/media/knob%203.svg"
+              alt=""
+              draggable="false"
+            />
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- The date reveal: three plaques that stay EMPTY until the guest presses
+         "Reveal the Date", then roll like dials and settle on the day, month
+         and year (date-reveal.js, the same mechanism as papercut's). The
+         strips are written at press time, not hidden here, so the date is not
+         in the page to be read early.
+
+         data-date is the wedding date as YYYY-MM-DD; left empty it falls back
+         to 15 days from today, papercut's own placeholder. -->
+    <section
+      class="royale-date"
+      id="ryDateReveal"
+      data-date="2027-01-10"
+      aria-label="The date"
+    >
+      <div class="royale-date__stage">
+        <img
+          class="royale-date__crown"
+          src="templates/royale/media/lotus_bunch.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div
+          class="royale-date__plaques"
+          role="group"
+          aria-label="Wedding date"
+        >
+          <div class="royale-date__plaque" data-dial="day">
+            <span class="royale-date__cap">Date</span>
+            <div class="royale-date__window">
+              <div class="royale-date__strip" data-strip></div>
+            </div>
+          </div>
+          <div class="royale-date__plaque" data-dial="month">
+            <span class="royale-date__cap">Month</span>
+            <div class="royale-date__window">
+              <div class="royale-date__strip" data-strip></div>
+            </div>
+          </div>
+          <div class="royale-date__plaque" data-dial="year">
+            <span class="royale-date__cap">Year</span>
+            <div class="royale-date__window">
+              <div class="royale-date__strip" data-strip></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The line that takes the button's place once the date is out
+                 sits in the same spot, so the section does not jump. -->
+        <div class="royale-date__action">
+          <!-- On the same plaque as the cover's tap cue (tap_to_open.svg, inline
+                     with its own ids). render.js writes the label into the
+                     span, leaving the drawing alone. -->
+          <button
+            class="royale-date__btn ry-plaque"
+            id="ryRevealBtn"
+            type="button"
+          >
+            <svg
+              class="ry-plaque__frame"
+              viewBox="0 0 300 78"
+              fill="none"
+              focusable="false"
+            >
+              <g filter="url(#ryRevealInset)">
+                <path
+                  class="ry-plaque__fill"
+                  d="M8 34C6.5 36.5 6 38.5 4 39C6 39.5 6.5 41.5 8 44C9.5 46.5 10 49 12.5 49C12.6667 53.3333 15.8 62 27 62C26.8333 66 28.6 74 37 74H263C271.4 74 273.167 66 273 62C284.2 62 287.333 53.3333 287.5 49C290 49 290.5 46.5 292 44C293.5 41.5 294 39.5 296 39C294 38.5 293.5 36.5 292 34C290.5 31.5 290 29 287.5 29C287.333 24.6667 284.2 16 273 16C273.167 12 271.4 4 263 4H37C28.6 4 26.8333 12 27 16C15.8 16 12.6667 24.6667 12.5 29C10 29 9.5 31.5 8 34Z"
+                />
+                <path
+                  d="M263 2C267.981 2 271.145 4.44 272.937 7.4854C274.202 9.6369 274.772 12.0548 274.947 14.085C280.075 14.5379 283.629 16.7741 285.938 19.6123C287.975 22.1148 288.979 24.9996 289.342 27.3438C289.618 27.4542 289.883 27.588 290.135 27.751C290.87 28.2274 291.393 28.8593 291.789 29.4531C292.178 30.0368 292.511 30.6895 292.8 31.2598C293.105 31.8629 293.384 32.4193 293.715 32.9707C294.122 33.6496 294.46 34.2913 294.745 34.8311C295.042 35.3931 295.268 35.8159 295.495 36.1689C295.917 36.8249 296.177 36.9825 296.485 37.0596C297.376 37.2822 298 38.0823 298 39C298 39.9177 297.376 40.7178 296.485 40.9404C296.177 41.0175 295.917 41.1751 295.495 41.8311C295.268 42.1841 295.042 42.6069 294.745 43.1689C294.46 43.7087 294.122 44.3504 293.715 45.0293C293.384 45.5807 293.105 46.1371 292.8 46.7402C292.511 47.3105 292.178 47.9632 291.789 48.5469C291.393 49.1407 290.87 49.7726 290.135 50.249C289.883 50.4119 289.618 50.5449 289.342 50.6553C288.979 52.9996 287.975 55.8849 285.938 58.3877C283.629 61.2258 280.075 63.4611 274.947 63.9141C274.772 65.9444 274.203 68.3627 272.937 70.5146C271.145 73.56 267.981 76 263 76H37C32.0188 76 28.8553 73.56 27.0635 70.5146C25.7974 68.3627 25.2269 65.9445 25.0518 63.9141C19.925 63.4609 16.3713 61.2257 14.0615 58.3877C12.0246 55.8848 11.0201 52.9997 10.6572 50.6553C10.3815 50.5449 10.1163 50.4118 9.8652 50.249C9.1302 49.7726 8.6068 49.1407 8.2109 48.5469C7.8218 47.9632 7.4891 47.3105 7.2002 46.7402C6.8946 46.1371 6.616 45.5807 6.2852 45.0293C5.8778 44.3504 5.5402 43.7087 5.2549 43.1689C4.9578 42.6069 4.7319 42.1841 4.5049 41.8311C4.0831 41.1751 3.8229 41.0175 3.5146 40.9404C2.6244 40.7178 2 39.9177 2 39C2 38.0823 2.6244 37.2822 3.5146 37.0596C3.8229 36.9825 4.0831 36.8249 4.5049 36.1689C4.7319 35.8159 4.9578 35.3931 5.2549 34.8311C5.5402 34.2913 5.8778 33.6496 6.2852 32.9707C6.616 32.4193 6.8946 31.8629 7.2002 31.2598C7.4891 30.6895 7.8218 30.0368 8.2109 29.4531C8.6068 28.8593 9.1302 28.2274 9.8652 27.751C10.1164 27.5882 10.3814 27.4541 10.6572 27.3438C11.0202 24.9995 12.0248 22.1148 14.0615 19.6123C16.3713 16.7743 19.9249 14.5381 25.0518 14.085C25.227 12.0548 25.7976 9.6369 27.0635 7.4854C28.8553 4.44 32.0188 2 37 2H263Z"
+                  stroke="url(#ryRevealEdge)"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <defs>
+                <filter
+                  id="ryRevealInset"
+                  x="0"
+                  y="0"
+                  width="300"
+                  height="86"
+                  filterUnits="userSpaceOnUse"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                  <feBlend
+                    mode="normal"
+                    in="SourceGraphic"
+                    in2="BackgroundImageFix"
+                    result="shape"
+                  />
+                  <feColorMatrix
+                    in="SourceAlpha"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                    result="hardAlpha"
+                  />
+                  <feOffset dy="8" />
+                  <feGaussianBlur stdDeviation="6" />
+                  <feComposite
+                    in2="hardAlpha"
+                    operator="arithmetic"
+                    k2="-1"
+                    k3="1"
+                  />
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"
+                  />
+                  <feBlend
+                    mode="normal"
+                    in2="shape"
+                    result="effect1_innerShadow"
+                  />
+                </filter>
+                <linearGradient
+                  id="ryRevealEdge"
+                  x1="315"
+                  y1="39"
+                  x2="-9"
+                  y2="38.9999"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop class="ry-plaque__edge" />
+                  <stop class="ry-plaque__shine" offset="0.183134" />
+                  <stop class="ry-plaque__edge" offset="0.525864" />
+                  <stop class="ry-plaque__shine" offset="0.790922" />
+                  <stop class="ry-plaque__edge" offset="1" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="ry-plaque__label">Reveal the Date</span>
+          </button>
+          <p class="royale-date__after" id="ryRevealAfter" hidden>
+            Save the Date
+          </p>
+        </div>
+
+        <!-- The settled date in words, for a guest who cannot see the dials. -->
+        <p class="royale-date__said" id="ryRevealSaid" aria-live="polite"></p>
+      </div>
+
+      <!-- Royal Live Countdown & 1-Click Calendar Actions -->
+      <div class="royal-countdown-wrapper" id="royalCountdown">
+        <div class="royal-countdown__ornament" aria-hidden="true">
+          <span class="royal-cd-line"></span>
+          <i class="fa-solid fa-hourglass-half royal-cd-icon"></i>
+          <span class="royal-cd-line"></span>
+        </div>
+        <h4 class="royal-countdown__title">Royal Wedding Countdown</h4>
+        <div class="royal-countdown__grid" id="rcGrid" role="timer" aria-live="polite">
+          <div class="royal-cd-box">
+            <span class="royal-cd-num" id="rcDays">00</span>
+            <span class="royal-cd-lbl">Days</span>
+          </div>
+          <div class="royal-cd-sep">:</div>
+          <div class="royal-cd-box">
+            <span class="royal-cd-num" id="rcHours">00</span>
+            <span class="royal-cd-lbl">Hours</span>
+          </div>
+          <div class="royal-cd-sep">:</div>
+          <div class="royal-cd-box">
+            <span class="royal-cd-num" id="rcMins">00</span>
+            <span class="royal-cd-lbl">Minutes</span>
+          </div>
+          <div class="royal-cd-sep">:</div>
+          <div class="royal-cd-box">
+            <span class="royal-cd-num" id="rcSecs">00</span>
+            <span class="royal-cd-lbl">Seconds</span>
+          </div>
+        </div>
+        <div class="royal-countdown__status" id="rcStatus" hidden></div>
+        <div class="royal-countdown__actions">
+          <a
+            class="royal-cd-btn royal-cd-btn--google"
+            id="rcGoogleCalBtn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+            <span>Add to Google Calendar</span>
+          </a>
+          <button
+            class="royal-cd-btn royal-cd-btn--apple"
+            id="rcAppleCalBtn"
+            type="button"
+          >
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span>Apple / Outlook (.ics)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The marble pavilion in its garden, standing on the page between the
+         date and the gallery. Its edges fade away to nothing, so it sits on
+         the cream with no frame. It says nothing, so it is hidden from a
+         screen reader rather than labelled. -->
+    <div class="royale-pavilion" aria-hidden="true">
+      <img
+        class="royale-pavilion__image"
+        src="templates/royale/media/pavilion.webp"
+        alt=""
+        width="1500"
+        height="927"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </div>
+
+    <!-- Photo gallery: rose-invitation's hanging gallery, with its polaroids
+         swapped for 3D picture frames. Each frame hangs on two cords from a
+         ring on the rail; drag or scroll sideways and they swing on their
+         cords and twist a little, showing the frame's depth (gallery.js).
+         Same items, captions and cord lengths as rose's, spaced evenly. The cord
+         length is --hang on each frame, which gallery.js also reads. -->
+    <section class="royale-gallery" aria-label="Our story in pictures">
+      <!-- The lotus ornament laid across the join with the date section
+             above, the full width of the screen, in place of a torn band. -->
+      <img
+        class="royale-gallery__divider"
+        src="templates/royale/media/divider3.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <div class="royale-gallery__scroll" id="ryGalleryScroll">
+        <div class="royale-gallery__track">
+          <div class="royale-gallery__rail" aria-hidden="true"></div>
+
+          <div class="gframe gframe--portrait" style="--hang: 118px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <figure class="gframe__mat">
+                    <div class="gframe__photo">
+                      <span class="gframe__placeholder">Your photo here</span>
+                    </div>
+                    <figcaption class="gframe__caption">
+                      #howitstarted
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gframe gframe--landscape" style="--hang: 150px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <figure class="gframe__mat">
+                    <div class="gframe__photo">
+                      <span class="gframe__placeholder">Your photo here</span>
+                    </div>
+                    <figcaption class="gframe__caption">#adventures</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gframe gframe--story" style="--hang: 86px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <div class="gframe__mat gframe__story">
+                    <p>
+                      Some stories begin with grand gestures. Ours started with
+                      a simple conversation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gframe gframe--portrait" style="--hang: 132px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <figure class="gframe__mat">
+                    <div class="gframe__photo">
+                      <span class="gframe__placeholder">Your photo here</span>
+                    </div>
+                    <figcaption class="gframe__caption">
+                      #thelittlethings
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gframe gframe--landscape" style="--hang: 100px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <figure class="gframe__mat">
+                    <div class="gframe__photo">
+                      <span class="gframe__placeholder">Your photo here</span>
+                    </div>
+                    <figcaption class="gframe__caption">#everyday</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gframe gframe--story" style="--hang: 120px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <div class="gframe__mat gframe__story">
+                    <p>
+                      Friendship grew into something more, and we realized
+                      life's best moments were the ones we shared together.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gframe gframe--portrait" style="--hang: 150px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <figure class="gframe__mat">
+                    <div class="gframe__photo">
+                      <span class="gframe__placeholder">Your photo here</span>
+                    </div>
+                    <figcaption class="gframe__caption">
+                      #foreverbegins
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gframe gframe--landscape" style="--hang: 92px">
+            <span class="gframe__hook" aria-hidden="true"></span>
+            <svg
+              class="gframe__cord"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M50 0L0 100M50 0L100 100" />
+              <path class="gframe__twist" d="M50 0L0 100M50 0L100 100" />
+            </svg>
+            <div class="gframe__body">
+              <span class="gframe__side gframe__side--top"></span
+              ><span class="gframe__side gframe__side--right"></span
+              ><span class="gframe__side gframe__side--bottom"></span
+              ><span class="gframe__side gframe__side--left"></span>
+              <div class="gframe__face">
+                <div class="gframe__lip">
+                  <figure class="gframe__mat">
+                    <div class="gframe__photo">
+                      <span class="gframe__placeholder">Your photo here</span>
+                    </div>
+                    <figcaption class="gframe__caption">#usforever</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hint that this section scrolls sideways; hidden once it does. -->
+      <div
+        class="ry-hint royale-gallery__hint"
+        id="ryGalleryHint"
+        aria-hidden="true"
+      >
+        <span class="ry-hint__arrows"><i></i><i></i><i></i></span>
+        <span class="ry-hint__text">Swipe</span>
+        <span class="ry-hint__arrows"><i></i><i></i><i></i></span>
+      </div>
+    </section>
+
+    <!-- The ceremonies, on the arched cards of media/ceremony_card.svg: one
+         under the other on a phone, three across on a desktop. ceremonies.js
+         fills each date and time from the same wedding date the reveal above
+         uses, moved by the offsets below. -->
+    <!-- The shape of a ceremony card's cream panel, in 0-1 units so it scales
+         with the card: what keeps each illustration inside the arch (see
+         .ryc-card__artwell in styles.css). -->
+    <svg
+      class="ryc-defs"
+      aria-hidden="true"
+      focusable="false"
+      width="0"
+      height="0"
+    >
+      <defs>
+        <clipPath id="ryCeremonyPanel" clipPathUnits="objectBoundingBox">
+          <path
+            d="M0.50047 0.0716 C0.5067 0.07833 0.52707 0.09459 0.55866 0.10578 C0.58899 0.11652 0.59364 0.14244 0.59213 0.15549 H0.59352 C0.65435 0.15549 0.70366 0.19235 0.70366 0.23782 C0.70366 0.24823 0.70107 0.25819 0.69635 0.26736 C0.78331 0.26859 0.85329 0.32166 0.85329 0.38695 C0.85329 0.40617 0.84722 0.42434 0.83644 0.44043 C0.87135 0.45545 0.89485 0.48361 0.89485 0.51588 V0.91356 H0.10515 V0.51588 C0.10515 0.48361 0.12865 0.45545 0.16356 0.44043 C0.15278 0.42434 0.14671 0.40617 0.14671 0.38695 C0.14671 0.32166 0.21669 0.26859 0.30364 0.26736 C0.29893 0.25819 0.29634 0.24823 0.29634 0.23782 C0.29634 0.19235 0.34565 0.15549 0.40648 0.15549 H0.40882 C0.4073 0.14244 0.41195 0.11652 0.44228 0.10578 C0.47387 0.09459 0.49423 0.07833 0.50047 0.0716 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <section class="royale-ceremonies" aria-label="Ceremonies">
+      <div class="bismillah-arabic bismillah-ceremonies" dir="rtl" lang="ar">
+        بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+      </div>
+      <h2 class="ryc-title">Ceremonies</h2>
+
+      <div class="ryc-grid ryc-grid--single">
+        <article class="ryc-card" data-offset="0" data-time="">
+          <div class="ryc-card__inner">
+            <div class="ryc-card__artwell">
+              <img
+                class="ryc-card__art"
+                src="templates/royale/media/vivaah.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3 class="ryc-card__name">Nikah Ceremony</h3>
+            <div class="ryc-card__foot">
+              <div class="ryc-card__where">
+                <p class="ryc-card__venue">Marul</p>
+              </div>
+              <p class="ryc-card__when">
+                <span class="ryc-card__date" data-date>Sun, 10 Jan 2027</span>
+              </p>
+              <div class="ryc-card__actions">
+                <a
+                  class="ryc-card__btn ryc-card__btn--map"
+                  href="https://maps.app.goo.gl/Eyar1G4Q2Nk9jbdJ8?g_st=ac"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  View on Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- The torn band across the foot of the section: its solid middle
+             sits on the section's own bottom edge, so the tear bites into
+             the maroon above and into the cream below. -->
+      <img
+        class="ry-tear ry-tear--bottom"
+        src="templates/royale/media/section_divider.svg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+
+    <!-- The compliments and the note, on the same scrolls as the family cards
+         and unrolling the same way - as papercut's reuse its family card. Same
+         content and ids pattern as papercut's. -->
+    <section
+      class="royale-scrolls royale-closing"
+      aria-label="Compliments and a note"
+    >
+      <article
+        class="royale-scroll"
+        id="ryComplimentCard"
+        data-card="compliments"
+      >
+        <!-- Behind the sheet and centred on the card: what shows while the
+                 scroll is still closed, and covered as it unrolls over it. -->
+        <img
+          class="royale-scroll__bloom"
+          src="templates/royale/media/floral2.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- The window the sheet is revealed through as it unrolls (see
+                 "scroll cards" in styles.css). -->
+        <div class="royale-scroll__window">
+          <div class="royale-scroll__sheet">
+            <h2 class="royale-scroll__name" id="ryComplimentLead">
+              With Best Compliments From:
+            </h2>
+
+            <div class="royale-scroll__lines" id="ryComplimentLines">
+              <p class="royale-scroll__line">
+                All Beloved Family Members &amp; Elders
+              </p>
+              <p class="royale-scroll__line">
+                Near &amp; Dear Relatives &amp; Well-Wishers
+              </p>
+              <p class="royale-scroll__line">
+                Close Friends &amp; Loved Ones
+              </p>
+            </div>
+
+            <img
+              class="royale-scroll__divider"
+              src="templates/royale/media/divider.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div
+          class="royale-scroll__rod royale-scroll__rod--top"
+          aria-hidden="true"
+        >
+          <img
+            class="royale-scroll__knob royale-scroll__knob--left"
+            src="templates/royale/media/knob-left%201.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__roll"
+            src="templates/royale/media/roll-top1.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__knob royale-scroll__knob--right"
+            src="templates/royale/media/knob%203.svg"
+            alt=""
+            draggable="false"
+          />
+        </div>
+        <div class="royale-scroll__roller" aria-hidden="true">
+          <div class="royale-scroll__rod royale-scroll__rod--bottom">
+            <img
+              class="royale-scroll__knob royale-scroll__knob--left"
+              src="templates/royale/media/knob-left%201.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__roll"
+              src="templates/royale/media/roll-top1.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__knob royale-scroll__knob--right"
+              src="templates/royale/media/knob%203.svg"
+              alt=""
+              draggable="false"
+            />
+          </div>
+        </div>
+      </article>
+
+      <article class="royale-scroll" id="ryNoteCard" data-card="note">
+        <!-- Behind the sheet and centred on the card: what shows while the
+                 scroll is still closed, and covered as it unrolls over it. -->
+        <img
+          class="royale-scroll__bloom"
+          src="templates/royale/media/floral2.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- The window the sheet is revealed through as it unrolls (see
+                 "scroll cards" in styles.css). -->
+        <div class="royale-scroll__window">
+          <div class="royale-scroll__sheet">
+            <h2 class="royale-scroll__name" id="ryNoteLead">A Note From Us</h2>
+
+            <p class="royale-scroll__note" id="ryNoteText">
+              We can’t wait to celebrate this special day with you. Thank you
+              for being part of our journey.
+            </p>
+
+            <img
+              class="royale-scroll__divider"
+              src="templates/royale/media/divider.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div
+          class="royale-scroll__rod royale-scroll__rod--top"
+          aria-hidden="true"
+        >
+          <img
+            class="royale-scroll__knob royale-scroll__knob--left"
+            src="templates/royale/media/knob-left%201.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__roll"
+            src="templates/royale/media/roll-top1.svg"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="royale-scroll__knob royale-scroll__knob--right"
+            src="templates/royale/media/knob%203.svg"
+            alt=""
+            draggable="false"
+          />
+        </div>
+        <div class="royale-scroll__roller" aria-hidden="true">
+          <div class="royale-scroll__rod royale-scroll__rod--bottom">
+            <img
+              class="royale-scroll__knob royale-scroll__knob--left"
+              src="templates/royale/media/knob-left%201.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__roll"
+              src="templates/royale/media/roll-top1.svg"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="royale-scroll__knob royale-scroll__knob--right"
+              src="templates/royale/media/knob%203.svg"
+              alt=""
+              draggable="false"
+            />
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- The media row: follow the couple, find the venues, save the dates.
+         The same three icons the lotus templates use, sharing their artwork.
+         Sits directly under the note card, so the three things a guest might
+         go and DO come together at the end of the writing - and before the
+         closing picture, which is the send-off and wants the last word.
+         Only Instagram is removable - the other two are derived from the
+         ceremonies, so they have nothing of their own to take away.
+         Each icon is a span painted maroon through its artwork as a mask (see
+         .social__icon), since the artwork itself is drawn in white. -->
+    <section
+      class="royale-social"
+      aria-label="Follow the couple, the venues, and the dates"
+    >
+      <div class="socials">
+        <button
+          class="social"
+          id="ryIgBtn"
+          type="button"
+          aria-label="Instagram"
+        >
+          <span
+            class="social__icon social__icon--instagram"
+            aria-hidden="true"
+          ></span>
+        </button>
+        <button
+          class="social"
+          id="ryLocBtn"
+          type="button"
+          aria-label="Ceremony locations"
+        >
+          <span
+            class="social__icon social__icon--location"
+            aria-hidden="true"
+          ></span>
+        </button>
+        <button
+          class="social"
+          id="ryCalBtn"
+          type="button"
+          aria-label="Add ceremonies to calendar"
+        >
+          <span
+            class="social__icon social__icon--calendar"
+            aria-hidden="true"
+          ></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Royal WhatsApp Direct RSVP & Mubarak Wishes Section -->
+    <section class="royal-wa-section" aria-label="WhatsApp RSVP and Mubarak Wishes">
+      <div class="royal-wa-card">
+        <div class="royal-wa-card__crest" aria-hidden="true">
+          <i class="fa-brands fa-whatsapp royal-wa-crest-icon"></i>
+        </div>
+        <h3 class="royal-wa-card__title">RSVP &amp; Best Duas</h3>
+        <p class="royal-wa-card__subtitle">
+          Your presence and blessings are our greatest joy. Kindly confirm your RSVP or send your warm congratulatory wishes to the family.
+        </p>
+        <div class="royal-wa-card__actions">
+          <a
+            class="royal-wa-btn royal-wa-btn--rsvp"
+            id="royalWaRsvpBtn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span>Confirm RSVP on WhatsApp</span>
+          </a>
+          <a
+            class="royal-wa-btn royal-wa-btn--dua"
+            id="royalWaDuaBtn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
+            <span>Send Mubarak &amp; Duas</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- The closing picture, under its own torn band, with the send-off
+         written on the easel's board - rose-invitation's closing easel: the
+         guest's name, then the thank-you line. The artwork is all decorative
+         (empty alts, and the easel is a background), so a screen reader hears
+         just the two lines. -->
+    <section class="royale-outro">
+      <img
+        class="ry-tear ry-tear--top"
+        src="templates/royale/media/section_divider.svg"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <!-- The tall cut of the garden on a phone and the wide one from 700px
+             up. Only the cut
+             that matches is ever fetched. -->
+      <picture>
+        <source
+          media="(min-width: 700px)"
+          srcset="media/garden_close.webp"
+          width="1672"
+          height="941"
+        />
+        <img
+          class="royale-outro__image"
+          src="templates/royale/media/garden_close_tall.webp"
+          alt=""
+          width="941"
+          height="1672"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+      </picture>
+      <!-- The board on its easel, standing in the garden: a tall one on a
+             phone and a wide one above that, to match the cut of the picture
+             behind it. Backgrounds rather than <img>s, so that only the one
+             being shown is ever fetched. -->
+      <div class="royale-outro__easel">
+        <div class="royale-outro__board">
+          <p class="royale-outro__names" hidden></p>
+          <p class="royale-outro__line">Your Presence &amp; Duas Mean the World to Us</p>
+        </div>
+      </div>
+      <!-- The same torn band at the foot as at the head, so the closing
+             picture is bitten off at both ends. -->
+      <img
+        class="ry-tear ry-tear--bottom"
+        src="templates/royale/media/section_divider.svg"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+
+    <!-- Shared platform RSVP - the host's RSVP events render here. Last on
+         the page, under the closing picture: the invitation is read through
+         to its send-off first, and the reply is what is left to do. -->
+    <div id="balcony-rsvp"></div>
+
+    <!-- One popup, refilled per button by social.js. Named ry-modal rather
+         than modal: the shared platform toolbar loads its own chrome onto this
+         page and a bare .modal is exactly the class a buy/confirm dialog would
+         claim. -->
+    <div class="ry-modal" id="ryModal" hidden>
+      <div class="ry-modal__overlay" data-ry-close></div>
+      <div
+        class="ry-modal__box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ryModalTitle"
+      >
+        <button
+          class="ry-modal__close"
+          type="button"
+          data-ry-close
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        <div class="ry-modal__content" id="ryModalContent"></div>
+      </div>
+    </div>
+
+    <!-- The trial's saved draft, injected before the config reads it. -->
+    <!-- The invitation's own content, and what draws it. render.js runs
+         before the animation scripts below so they start against the final
+         DOM: date-reveal.js reads the date it sets, gallery.js measures the
+         frames it builds. -->
+    <script src="templates/royale/config.js"></script>
+    <script src="wedding-config.js"></script>
+    <script src="templates/_platform/fit-text.js"></script>
+    <script src="templates/royale/render.js"></script>
+
+    <script src="templates/royale/app.js"></script>
+    <script src="templates/royale/date-reveal.js"></script>
+    <script src="templates/royale/gallery.js"></script>
+    <script src="templates/royale/social.js"></script>
+
+    <!-- The scroll: GSAP and ScrollTrigger for the drifts and the reveals,
+         Lenis for the page's own glide, all three shared from _platform (the
+         same copies rose-invitation loads). scroll.js is the only thing that
+         uses them, and it stands down without them. -->
+    <script src="templates/_platform/vendor/gsap.min.js"></script>
+    <script src="templates/_platform/vendor/ScrollTrigger.min.js"></script>
+    <script src="templates/_platform/vendor/lenis.min.js"></script>
+    <script src="templates/royale/scroll.js"></script>
+    <script src="templates/royale/outro.js"></script>
+
+    <!-- Shared platform chrome: RSVP block, date display, scroll cue, and background music. -->
+    <script src="templates/_platform/rsvp.js"></script>
+    <script src="templates/_platform/date-display.js"></script>
+    <script src="templates/_platform/music.js"></script>
+    <script src="templates/_platform/scroll-cue.js"></script>
+    <script>
+      if (window.BalconyMusic) window.BalconyMusic.mount(window.Royale);
+    </script>
+
+    <!-- Custom Royal Footer created for Umair Farooqui -->
+    <footer class="royal-umair-footer">
+      <div class="royal-umair-footer__content">
+        <span class="royal-umair-footer__ornament">✦ ✧ ✦</span>
+
+        <div class="royal-umair-card">
+          <div class="royal-umair-card__avatar">
+            <img
+              src="MY%20PHOTO.jpeg"
+              alt="Umair Farooqui"
+              onload="if (this.nextElementSibling) this.nextElementSibling.style.display='none';"
+              onerror="this.style.display='none'"
+            />
+            <span class="royal-umair-card__placeholder" aria-hidden="true">
+              <i class="fa-solid fa-user"></i>
+              <small>Photo</small>
+            </span>
+          </div>
+
+          <div class="royal-umair-card__info">
+            <div class="royal-umair-card__namebox">
+              <span class="royal-umair-card__name">Umair Farooqui</span>
+            </div>
+            <a
+              class="royal-umair-card__hire"
+              href="https://wa.me/919004920733?text=Assalamu%20Alaikum%20Umair%20Farooqui!%20I%20saw%20your%20Royal%20Wedding%20Invitation%20and%20would%20like%20to%20hire%20you."
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span>Hire Me</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="royal-umair-footer__sub">
+          Royal Digital Wedding Invitations &amp; Web Design
+        </p>
+      </div>
+    </footer>
+
+    <!-- Floating Quick Actions: WhatsApp Share Invitation -->
+    <div class="royal-floating-bar" id="royalFloatingBar">
+      <button
+        class="royal-float-btn royal-float-btn--share"
+        id="royalFloatShareBtn"
+        type="button"
+        aria-label="Share Wedding Invitation on WhatsApp"
+        title="Share Invitation on WhatsApp"
+      >
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span>Share Invite</span>
+      </button>
+    </div>
+
+    <!-- Royal Interactive Features Script (Live Countdown, Calendar, WhatsApp RSVP & Share) -->
+    <script>
+      (function () {
+        var cdInterval = null;
+
+        function getLiveCfg() {
+          var ryCfg = window.Royale && window.Royale.config;
+          var wd = window.WEDDING_DATA || {};
+          if (ryCfg) {
+            return {
+              title: ryCfg.title || wd.title || 'Sayed Haseeb & Sayed Musfira • Sayed Shakeeb & Habiba',
+              groomName: ryCfg.groomName || wd.groomName || 'Sayed Haseeb & Sayed Shakeeb',
+              brideName: ryCfg.brideName || wd.brideName || 'Sayed Musfira & Habiba',
+              weddingDate: ryCfg.eventISO || wd.weddingDate || '2027-01-10',
+              ceremonies: ryCfg.ceremonies || wd.ceremonies || [],
+              whatsappRSVP: ryCfg.whatsappRSVP || wd.whatsappRSVP || {}
+            };
+          }
+          return wd;
+        }
+
+        // --- 1. Royal Wedding Countdown Timer ---
+        function initCountdown() {
+          var daysEl = document.getElementById('rcDays');
+          var hoursEl = document.getElementById('rcHours');
+          var minsEl = document.getElementById('rcMins');
+          var secsEl = document.getElementById('rcSecs');
+          var gridEl = document.getElementById('rcGrid');
+          var statusEl = document.getElementById('rcStatus');
+
+          function pad(n) {
+            return (n < 10 ? '0' : '') + Math.floor(n);
+          }
+
+          function tick() {
+            var live = getLiveCfg();
+            var targetDateStr = live.weddingDate || '2027-01-10';
+            var targetDate = new Date(targetDateStr + 'T11:30:00');
+            if (isNaN(targetDate.getTime())) {
+              targetDate = new Date(targetDateStr.replace(/-/g, '/') + ' 11:30:00');
+            }
+
+            var now = new Date().getTime();
+            var diff = targetDate.getTime() - now;
+
+            if (diff <= 0) {
+              if (gridEl) gridEl.style.display = 'none';
+              if (statusEl) {
+                statusEl.hidden = false;
+                statusEl.innerHTML = '✦ Alhamdulillah! The Auspicious Nikah Celebrations Have Begun • Mubarak! ✦';
+              }
+              return;
+            }
+
+            if (gridEl) gridEl.style.display = 'flex';
+            if (statusEl) statusEl.hidden = true;
+
+            var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            var secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            if (daysEl) daysEl.textContent = pad(days);
+            if (hoursEl) hoursEl.textContent = pad(hours);
+            if (minsEl) minsEl.textContent = pad(mins);
+            if (secsEl) secsEl.textContent = pad(secs);
+          }
+
+          tick();
+          if (cdInterval) clearInterval(cdInterval);
+          cdInterval = setInterval(tick, 1000);
+        }
+
+        // --- 2. 1-Click Calendar Deep Link & .ics Download ---
+        function updateCalendar() {
+          var live = getLiveCfg();
+          var label = live.title || 'Sayed Haseeb & Sayed Musfira • Sayed Shakeeb & Habiba';
+          var dateStr = (live.weddingDate || '2027-01-10').replace(/-/g, '');
+          var title = 'Nikah Ceremony: ' + label;
+          var details = 'You are cordially invited to celebrate the joyous Nikah of ' + label + ' at Marul.';
+          var venue = 'Marul';
+
+          if (live.ceremonies && live.ceremonies.length) {
+            var firstVenue = '';
+            live.ceremonies.forEach(function (c) {
+              if (!firstVenue && c.venue) firstVenue = c.venue;
+              if (c.name && /nikah|vivaah|wedding/i.test(c.name) && c.venue) {
+                venue = c.venue;
+              }
+            });
+            if (venue === 'Marul' && firstVenue) venue = firstVenue;
+          }
+
+          var googleBtn = document.getElementById('rcGoogleCalBtn');
+          if (googleBtn) {
+            var start = dateStr + 'T060000Z';
+            var end = dateStr + 'T110000Z';
+            googleBtn.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+              '&text=' + encodeURIComponent(title) +
+              '&dates=' + start + '/' + end +
+              '&details=' + encodeURIComponent(details) +
+              '&location=' + encodeURIComponent(venue);
+          }
+        }
+
+        function bindAppleCalendar() {
+          var appleBtn = document.getElementById('rcAppleCalBtn');
+          if (!appleBtn) return;
+          appleBtn.addEventListener('click', function () {
+            var live = getLiveCfg();
+            var label = live.title || 'Sayed Haseeb & Sayed Musfira • Sayed Shakeeb & Habiba';
+            var dateStr = (live.weddingDate || '2027-01-10').replace(/-/g, '');
+            var title = 'Nikah Ceremony: ' + label;
+            var details = 'You are cordially invited to celebrate the joyous Nikah of ' + label + ' at Marul.';
+            var venue = (live.ceremonies && live.ceremonies[0] && live.ceremonies[0].venue) || 'Marul';
+
+            var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            var icsContent = [
+              'BEGIN:VCALENDAR',
+              'VERSION:2.0',
+              'PRODID:-//Royal Shahi Patra Nikah//EN',
+              'CALSCALE:GREGORIAN',
+              'BEGIN:VEVENT',
+              'UID:royal-nikah-' + dateStr + '@invitation',
+              'DTSTAMP:' + stamp,
+              'DTSTART;VALUE=DATE:' + dateStr,
+              'SUMMARY:' + title,
+              'DESCRIPTION:' + details.replace(/\n/g, '\\n'),
+              'LOCATION:' + venue,
+              'BEGIN:VALARM',
+              'TRIGGER:-P1D',
+              'ACTION:DISPLAY',
+              'DESCRIPTION:' + title,
+              'END:VALARM',
+              'END:VEVENT',
+              'END:VCALENDAR'
+            ].join('\r\n');
+
+            var blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Nikah-10-Jan-2027-Marul.ics';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          });
+        }
+
+        // --- 3. WhatsApp Direct RSVP & Mubarak Wishes ---
+        function initWhatsApp() {
+          var live = getLiveCfg();
+          var label = live.title || 'Sayed Haseeb & Sayed Musfira and Sayed Shakeeb & Habiba';
+          var rsvpCfg = live.whatsappRSVP || {};
+          var phone = (rsvpCfg.phone || '').replace(/[^0-9]/g, '');
+
+          if (!phone || rsvpCfg.enabled === false) return;
+
+          var rsvpBtn = document.getElementById('royalWaRsvpBtn');
+          if (rsvpBtn) {
+            var rsvpMsg = 'Assalamu Alaikum! Heartiest congratulations on the Nikah of ' + label + '. We are delighted to accept your gracious invitation!';
+            rsvpBtn.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(rsvpMsg);
+          }
+
+          var duaBtn = document.getElementById('royalWaDuaBtn');
+          if (duaBtn) {
+            var duaMsg = 'Heartiest Mubarak & prayers for ' + label + ' on their Nikah! May Allah bless both families with immense joy & barakah!';
+            duaBtn.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(duaMsg);
+          }
+        }
+
+        // --- 4. Floating WhatsApp Share Button ---
+        function initShare() {
+          var shareBtn = document.getElementById('royalFloatShareBtn');
+          if (!shareBtn) return;
+
+          shareBtn.addEventListener('click', function () {
+            var live = getLiveCfg();
+            var label = live.title || 'Sayed Haseeb & Sayed Musfira • Sayed Shakeeb & Habiba';
+            var pageUrl = window.location.href;
+
+            var shareText = '*Royal Nikah Invitation*\n\n' +
+              'You are cordially invited to celebrate the blessed Nikah of\n*' + label + '*\n\n' +
+              '📅 Date: 10 January 2027\n📍 Venue: Marul\n\n' +
+              'Open the interactive royal invitation card here:\n' +
+              pageUrl;
+
+            if (navigator.share) {
+              navigator.share({
+                title: label + ' - Nikah Invitation',
+                text: shareText,
+                url: pageUrl
+              }).catch(function () {
+                window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText), '_blank');
+              });
+            } else {
+              window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText), '_blank');
+            }
+          });
+        }
+
+        function refreshAll() {
+          initCountdown();
+          updateCalendar();
+          initWhatsApp();
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () {
+            refreshAll();
+            bindAppleCalendar();
+            initShare();
+          });
+        } else {
+          refreshAll();
+          bindAppleCalendar();
+          initShare();
+        }
+
+        document.addEventListener('royal:rendered', refreshAll);
+      })();
+    </script>
+  </body>
+</html>
