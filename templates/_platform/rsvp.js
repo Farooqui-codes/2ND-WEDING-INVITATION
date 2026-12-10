@@ -150,9 +150,7 @@
    */
   function renderPreview() {
     var FALLBACK = [
-      { id: 'p1', key: null, name: 'Mehendi', date: null },
-      { id: 'p2', key: null, name: 'Sangeet', date: null },
-      { id: 'p3', key: null, name: 'Wedding', date: null },
+      { id: 'p1', key: null, name: 'Nikah / Wedding', date: '2027-01-10' },
     ];
 
     var toName = (params.get('to') || '').trim();
