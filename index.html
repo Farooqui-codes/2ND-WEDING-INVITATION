@@ -245,35 +245,12 @@
         text-shadow: 0 0 8px rgba(253, 242, 225, 0.8);
       }
 
-      .royale-couple__meta {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 4px;
-        padding: 4px 14px;
-        border-radius: 999px;
-        background: rgba(253, 242, 225, 0.72);
-        border: 1px solid rgba(154, 116, 26, 0.45);
-        color: #4f0918;
-        font-family: "Fraunces", "Cormorant Garamond", serif;
-        font-size: clamp(0.76rem, 2.1vw, 0.96rem);
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        opacity: 0;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-      }
-
       .is-open .royale-couple--double .royale-couple__name,
       .is-open .royale-couple--double .royale-couple__amp,
-      .is-open .royale-couple__divider,
-      .is-open .royale-couple__meta {
+      .is-open .royale-couple__divider {
         will-change: transform, opacity;
         -webkit-backface-visibility: hidden;
         animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) var(--names-delay) forwards;
-      }
-
-      .is-open .royale-couple__meta {
-        animation-delay: calc(var(--names-delay) + var(--names-stagger));
       }
 
       @media (min-width: 700px) {
@@ -1209,13 +1186,6 @@
               <span class="royale-couple__amp">and</span>
               <span class="royale-couple__name" id="ryCouple2Bride">Habiba</span>
             </div>
-          </div>
-          <div class="royale-couple__meta">
-            <span>Nikah</span>
-            <span aria-hidden="true">&bull;</span>
-            <span>10 January 2027</span>
-            <span aria-hidden="true">&bull;</span>
-            <span>Marul</span>
           </div>
         </h1>
       </div>
