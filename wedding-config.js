@@ -94,7 +94,7 @@ window.WEDDING_DATA = {
   ceremonies: [
     {
       name: "Nikah Ceremony",
-      art: "templates/royale/media/vivaah.webp",
+      art: "templates/royale/media/nikah.png",
       date: "2027-01-10",
       time: "", // Optional: अगर समय जोड़ना हो तो यहाँ लिखें (e.g. "11:30")
       venue: "Marul",
